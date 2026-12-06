@@ -184,7 +184,20 @@ On a remote machine over SSH, fix the redirect port and forward it: `ssh -L 8765
 
 ## Limits
 
-- **Gmail API quota:** 6,000 quota units per minute for each user, and 1,200,000 per minute for the project. A list of 20 threads costs a few hundred units and a send costs 100, so you will rarely notice. When Gmail says to slow down, mbx waits and tries again, for up to about a minute. It never retries a send after a server error, so nothing goes out twice.
+- **Gmail API quota:** 6,000 quota units per minute for each user, and 1,200,000 per minute for the project ([Google's table](https://developers.google.com/workspace/gmail/api/reference/quota)). What mbx commands cost, and how many fit in one user's minute:
+
+  | Command | Units | Per minute |
+  | --- | --- | --- |
+  | `mbx list` (20 threads) | about 810 | about 7 |
+  | `mbx list --messages` (20 messages) | about 405 | about 14 |
+  | `mbx read` (a thread) | about 120 | about 50 |
+  | `mbx attachments` | 120, plus 20 a file | |
+  | `mbx send` | 100, or 140 with `--reply` | 60, or about 40 |
+  | `mbx draft` | 10, or 50 with `--reply` | 600, or 120 |
+  | `mbx mark` | 10 a thread | 600 threads |
+  | `mbx labels` | 1 | |
+
+  A list is the costly one: each thread on it is a 40-unit lookup, so ask for fewer with `-n`. When Gmail says to slow down, mbx waits and tries again, for up to about a minute. It never retries a send after a server error, so nothing goes out twice.
 - **Sending:** Gmail's own limits still apply, about 500 messages a day from a gmail.com account and 2,000 from Workspace. A message can carry about 25 MB of attachments.
 - **Tokens stop working** when an account goes unused for 6 months, when its password changes, when you remove the app's access in your Google account's security settings, or after 7 days while the app is in Testing. mbx says so (code `reconnect`). Run `mbx oauth <email>` again.
 
