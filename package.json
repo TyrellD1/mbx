@@ -1,0 +1,39 @@
+{
+  "name": "mbx",
+  "version": "0.1.0",
+  "description": "Gmail from the command line, for you and your agents: many accounts, OAuth tokens in your keyring.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mbx": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TyrellD1/mbx.git"
+  },
+  "keywords": [
+    "gmail",
+    "email",
+    "cli",
+    "agents",
+    "oauth"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "dev": "node src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

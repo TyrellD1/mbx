@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- The README banner. Render it at 2x, then encode it as WebP:
+     chromium --headless=new --screenshot=/tmp/banner.png --window-size=1280,400 --force-device-scale-factor=2 --hide-scrollbars "file://$PWD/assets/banner.html"
+     magick /tmp/banner.png -quality 90 assets/banner.webp -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper: #f4eee2;
+    --ink: #17181c;
+    --red: #c8372d;
+    --navy: #1e3a5f;
+    --mono: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Adwaita Sans", Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 400px; overflow: hidden; background: var(--paper); }
+  .envelope {
+    position: absolute; inset: 0;
+    border: 16px solid transparent;
+    border-image: repeating-linear-gradient(-45deg, var(--red) 0 18px, var(--paper) 18px 27px, var(--navy) 27px 45px, var(--paper) 45px 54px) 16;
+    background:
+      radial-gradient(1200px 500px at 20% 0%, rgba(255,255,255,.55), transparent 60%),
+      var(--paper);
+  }
+  .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply; }
+  .left { position: absolute; left: 84px; top: 66px; }
+  .kicker {
+    font: 700 13px/1 var(--mono); letter-spacing: .32em; color: var(--red); text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .kicker::before { content: ""; width: 34px; height: 2px; background: var(--red); }
+  .mark {
+    font: 700 168px/1 var(--mono); letter-spacing: -.055em; color: var(--ink);
+    margin: 14px 0 0 -8px; display: flex; align-items: flex-end;
+  }
+  .cursor { width: 58px; height: 118px; background: var(--red); margin: 0 0 16px 14px; border-radius: 3px; }
+  .tag { font: 500 29px/1.28 var(--sans); color: #34363c; margin-top: 18px; letter-spacing: -.01em; }
+  .tag b { color: var(--ink); font-weight: 700; }
+
+  .term {
+    position: absolute; right: 124px; top: 70px; width: 540px;
+    background: #15171c; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 48px -12px rgba(23,24,28,.45), 0 4px 10px rgba(23,24,28,.18);
+    transform: rotate(1.4deg);
+  }
+  .bar { height: 34px; background: #1e2128; display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3e47; display: block; }
+  .bar span { margin-left: auto; font: 12px var(--mono); color: #6b7180; }
+  pre { font: 14.2px/1.72 var(--mono); color: #e9e4d8; padding: 16px 20px 20px; white-space: pre; }
+  .p { color: #ff6b5e; }
+  .d { color: #858b98; }
+  .u { color: #f2c14e; }
+  .ok { color: #7fd1a0; }
+
+  .postmark { position: absolute; right: 30px; top: 26px; width: 136px; height: 136px; transform: rotate(-14deg); opacity: .9; }
+</style>
+</head>
+<body>
+  <div class="envelope"></div>
+  <svg class="grain" width="1280" height="400"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .28  0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+  <div class="left">
+    <div class="kicker">Gmail · CLI · Agents</div>
+    <div class="mark">mbx<span class="cursor"></span></div>
+    <p class="tag">Gmail from the command line,<br><b>for you and your agents.</b></p>
+  </div>
+
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="p">$</span> mbx list --unread --after 2d
+<span class="d">  ID        DATE   FROM            SUBJECT</span>
+<span class="u">*</span> 19c3f0a2  10:42  Priya Shah (3)  Re: Contract draft
+<span class="u">*</span> 19c2e1b7  Dec 5  Sam Lee         Dinner Friday?
+<span class="p">$</span> mbx read 19c3f0a2 --last 1 --json <span class="d">| jq .</span>
+<span class="p">$</span> mbx send --reply 19c3f0a2 --body-file reply.txt
+<span class="ok">Sent</span> from you@gmail.com to Priya Shah. <span class="d">Thread 19c3f0a2</span></pre>
+  </div>
+
+  <svg class="postmark" viewBox="0 0 150 150">
+    <defs><path id="ring" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+    <circle cx="75" cy="75" r="70" fill="none" stroke="#1e3a5f" stroke-width="3"/>
+    <circle cx="75" cy="75" r="44" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+    <text font-family="JetBrainsMono Nerd Font, monospace" font-size="11.5" font-weight="700" fill="#1e3a5f">
+      <textPath href="#ring" textLength="346" lengthAdjust="spacing">AIRMAIL FOR AGENTS ✦ VIA GMAIL API ✦ </textPath>
+    </text>
+    <text x="75" y="74" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="19" font-weight="700" fill="#1e3a5f">mbx</text>
+    <text x="75" y="92" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="10" fill="#c8372d" letter-spacing="2">✦ CLI ✦</text>
+  </svg>
+</body>
+</html>
