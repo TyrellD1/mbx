@@ -198,6 +198,8 @@ npm run dev -- list  # runs src/ directly (Node 22.18 or newer)
 npm run build        # compiles to dist/
 ```
 
+`dist/` is committed, so installing from GitHub needs no build step. Rebuild it with your change (`npm run check` runs everything and fails if `dist/` is stale).
+
 The code is plain TypeScript with no runtime dependencies. `src/commands.ts` has every command, `src/gmail.ts` the API calls, `src/mime.ts` the message parsing and building, `src/oauth.ts` the sign-in, and `src/store.ts` the keyring.
 
 ## License
