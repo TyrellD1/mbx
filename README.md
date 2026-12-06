@@ -19,7 +19,7 @@ mbx send --reply 19c3f0a2b4d5e6f7 --body-file reply.txt
 Needs Node 20 or newer.
 
 ```sh
-npm install -g github:TyrellD1/mbx
+npm install -g https://github.com/TyrellD1/mbx/archive/refs/heads/main.tar.gz
 ```
 
 Or from a checkout:
